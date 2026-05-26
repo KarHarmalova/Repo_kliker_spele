@@ -105,37 +105,146 @@
         <button id="upgrade-kliker">Upgrade kliker</button>
     </div>
     
-    <script>
-    
-    const hamsterBtn = document.getElementById("upgrade-hamster")
-    const backgroundBtn = document.getElementById("upgrade-background")
-    const klikerBtn = document.getElementById("upgrade-kliker")
-    
-    let amount = 0
-    let cost = 200
-    let hamstercost = 400
-    let backgroundcost = 2
-    
-    hamsterBtn.innerHTML = "Upgrade hamster: " + cost
-    backgroundBtn.innerHTML = "Upgrade background: " + hamstercost
-    klikerBtn.innerHTML = "Upgrade kliker: " + backgroundcost
 
-    btn.addEventListener("click", () => {
-    amount = amount + 1
-    score.innerHTML = amount })
+<img id="hamster" src="sad_hamster_1.png">
 
-    klikerbtn.addEventListener("click", () => {
-        if (amount >= cost) {
-            amount -= cost
-            cost *= 2 //cost = cost * 2
-            el.innerHTML = amount 
-        }
-        else {
-            alert('NEPIETIEK')
-        }
-    })
-    
-    </script>
+<script>
+
+const btn = document.getElementById("btn")
+const score = document.getElementById("score")
+
+const hamster = document.getElementById("hamster")
+
+const hamsterBtn = document.getElementById("upgrade-hamster")
+const backgroundBtn = document.getElementById("upgrade-background")
+const klikerBtn = document.getElementById("upgrade-kliker")
+
+
+// ДЕНЬГИ
+let amount = 0
+
+// СИЛА КЛИКА
+let clickPower = 1
+
+// УРОВНИ
+let hamsterLevel = 1
+let backgroundLevel = 1
+
+// ЦЕНЫ
+let klikerCost = 2
+let hamsterCost = 200
+let backgroundCost = 400
+
+
+// ТЕКСТ КНОПОК
+hamsterBtn.innerHTML =
+"Upgrade hamster: " + hamsterCost
+
+backgroundBtn.innerHTML =
+"Upgrade background: " + backgroundCost
+
+klikerBtn.innerHTML =
+"Upgrade kliker: " + klikerCost
+
+
+
+// КЛИК
+btn.addEventListener("click", () => {
+
+    amount += clickPower
+
+    score.innerHTML = amount
+
+})
+
+
+
+
+// АПГРЕЙД КЛИКЕРА
+klikerBtn.addEventListener("click", () => {
+
+    if (amount >= klikerCost) {
+
+        amount -= klikerCost
+
+        klikerCost *= 2
+
+        clickPower *= 2
+
+        score.innerHTML = amount
+
+        klikerBtn.innerHTML =
+        "Upgrade kliker: " + klikerCost
+
+    } else {
+
+        alert("NEPIETIEK")
+
+    }
+
+})
+
+
+
+
+// АПГРЕЙД ХОМЯКА
+hamsterBtn.addEventListener("click", () => {
+
+    if (amount >= hamsterCost) {
+
+        amount -= hamsterCost
+
+        hamsterCost *= 2
+
+        hamsterLevel++
+
+        hamster.src =
+        `hamster${hamsterLevel}.png`
+
+        score.innerHTML = amount
+
+        hamsterBtn.innerHTML =
+        "Upgrade hamster: " + hamsterCost
+
+    } else {
+
+        alert("NEPIETIEK")
+
+    }
+
+})
+
+
+
+
+// АПГРЕЙД ФОНА
+backgroundBtn.addEventListener("click", () => {
+
+    if (amount >= backgroundCost) {
+
+        amount -= backgroundCost
+
+        backgroundCost *= 2
+
+        backgroundLevel++
+
+        document.body.style.backgroundImage =
+        `url("background${backgroundLevel}.png")`
+
+        score.innerHTML = amount
+
+        backgroundBtn.innerHTML =
+        "Upgrade background: " + backgroundCost
+
+    } else {
+
+        alert("NEPIETIEK")
+
+    }
+
+})
+
+</script>
 
 </body>
 </html>
