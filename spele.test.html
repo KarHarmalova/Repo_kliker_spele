@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,243 +8,194 @@
 
 <style>
 
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-    }
+*{
+    margin:0;
+    padding:0;
+}
 
-    body{
-        background-image: url("hell.png");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
+body{
+    background-image:url("hell.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
 
-        width:100vw;
-        height:100vh;
+    width:100vw;
+    height:100vh;
 
-        display:flex;
-        justify-content:center;
-        align-items:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-        font-family: Arial, sans-serif;
-    }
+    font-family:Arial, sans-serif;
+}
 
-    
-    .game-container{
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-        gap:20px;
-    }
+.game-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
 
-    
-    #score{
-        font-size:60px;
-        color:white;
-        
-    }
+#score{
+    font-size:60px;
+    color:white;
+}
 
-    
-    #btn{
-        width:500px;
-        margin-top:100px;
-        cursor:pointer;
-        transition:0.2s;
-    }
+#btn{
+    width:500px;
+    margin-top:100px;
+    cursor:pointer;
+    transition:0.2s;
+}
 
-    #btn:active{
-        transform:scale(0.95);
-    }
+#btn:active{
+    transform:scale(0.95);
+}
 
-    
-    .buttons{
-        display:flex;
-        gap:15px;
-        margin-top:10px;
-    }
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:10px;
+}
 
-    button{
-        padding:12px 20px;
-        border:none;
-        border-radius:10px;
-        cursor:pointer;
-        font-size:16px;
-        font-weight:bold;
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
 
-        background:white;
-        transition:0.2s;
-    }
+    background:white;
+    transition:0.2s;
+}
 
-    button:hover{
-        transform:scale(1.05);
-        background:#ddd;
-    }
+button:hover{
+    transform:scale(1.05);
+    background:#ddd;
+}
 
 </style>
 </head>
 
-
-
-
 <body>
 
-
 <div class="game-container">
-
-    
     <h1 id="score">0</h1>
-
-    
     <img id="btn" src="sad_hamster.png">
 
-    
     <div class="buttons">
-        <button id="upgrade-hamster">Upgrade hamster</button>
-        <button id="upgrade-background">Upgrade background</button>
-        <button id="upgrade-kliker">Upgrade kliker</button>
-    </div>
-    
+        <button id="upgrade-hamster">
+            Upgrade hamster
+        </button>
 
-<img id="hamster" src="sad_hamster_1.png">
+        <button id="upgrade-background">
+            Upgrade background
+        </button>
+
+        <button id="upgrade-kliker">
+            Upgrade kliker
+        </button>
+    </div>
+</div>
 
 <script>
 
 const btn = document.getElementById("btn")
 const score = document.getElementById("score")
-
-const hamster = document.getElementById("hamster")
-
 const hamsterBtn = document.getElementById("upgrade-hamster")
 const backgroundBtn = document.getElementById("upgrade-background")
 const klikerBtn = document.getElementById("upgrade-kliker")
 
-
-// ДЕНЬГИ
 let amount = 0
-
-// СИЛА КЛИКА
-let clickPower = 1
-
-// УРОВНИ
-let hamsterLevel = 1
-let backgroundLevel = 1
-
-// ЦЕНЫ
+let clickUpdate = 1
+let hamsterUpdate = 1
+let backgroundUpdate = 1
 let klikerCost = 2
 let hamsterCost = 200
 let backgroundCost = 400
 
 
-// ТЕКСТ КНОПОК
-hamsterBtn.innerHTML =
-"Upgrade hamster: " + hamsterCost
+hamsterBtn.innerHTML = "Upgrade hamster: " + hamsterCost
+backgroundBtn.innerHTML = "Upgrade background: " + backgroundCost
+klikerBtn.innerHTML = "Upgrade kliker: " + klikerCost
 
-backgroundBtn.innerHTML =
-"Upgrade background: " + backgroundCost
-
-klikerBtn.innerHTML =
-"Upgrade kliker: " + klikerCost
-
-
-
-// КЛИК
 btn.addEventListener("click", () => {
-
-    amount += clickPower
-
+    amount += clickUpdate
     score.innerHTML = amount
 
 })
 
 
-
-
-// АПГРЕЙД КЛИКЕРА
 klikerBtn.addEventListener("click", () => {
-
     if (amount >= klikerCost) {
-
         amount -= klikerCost
-
         klikerCost *= 2
-
-        clickPower *= 2
-
+        clickUpdate *= 2
         score.innerHTML = amount
-
-        klikerBtn.innerHTML =
-        "Upgrade kliker: " + klikerCost
-
-    } else {
-
-        alert("NEPIETIEK")
-
+        klikerBtn.innerHTML = "Upgrade kliker: " + klikerCost
     }
 
+    else {
+        alert("NEPIETIEK")
+    }
 })
 
 
-
-
-// АПГРЕЙД ХОМЯКА
 hamsterBtn.addEventListener("click", () => {
-
     if (amount >= hamsterCost) {
-
         amount -= hamsterCost
-
         hamsterCost *= 2
+        hamsterUpdate += 1
 
-        hamsterLevel++
-
-        hamster.src =
-        `hamster${hamsterLevel}.png`
+        if (hamsterUpdate === 2) {
+            btn.src = "hamster_update_1.png"
+        }
+        if (hamsterUpdate === 3) {
+            btn.src = "hamster_update_2.png"
+        }
+        if (hamsterUpdate === 4) {
+            btn.src = "hamster_update_3.png"
+        }
+        if (hamsterUpdate === 5) {
+            btn.src = "hamster_update_4.png"
+        }
 
         score.innerHTML = amount
-
-        hamsterBtn.innerHTML =
-        "Upgrade hamster: " + hamsterCost
-
-    } else {
-
-        alert("NEPIETIEK")
-
+        hamsterBtn.innerHTML = "Upgrade hamster: " + hamsterCost
     }
-
+    
+    else {
+        alert("NEPIETIEK")
+    }
 })
 
 
-
-
-// АПГРЕЙД ФОНА
 backgroundBtn.addEventListener("click", () => {
-
     if (amount >= backgroundCost) {
-
         amount -= backgroundCost
-
         backgroundCost *= 2
+        backgroundUpdate += 1
 
-        backgroundLevel++
+        if (backgroundUpdate === 2) {
+            document.body.style.backgroundImage = 'url("background2.png")'
+        }
+        if (backgroundUpdate === 3) {
+            document.body.style.backgroundImage = 'url("background3.png")'
+        }
+        if (backgroundUpdate === 4) {
+            document.body.style.backgroundImage = 'url("background4.png")'
+        }
 
-        document.body.style.backgroundImage =
-        `url("background${backgroundLevel}.png")`
 
         score.innerHTML = amount
-
-        backgroundBtn.innerHTML =
-        "Upgrade background: " + backgroundCost
-
-    } else {
-
-        alert("NEPIETIEK")
-
+        backgroundBtn.innerHTML = "Upgrade background: " + backgroundCost
     }
-
+    else {
+        alert("NEPIETIEK")
+}
 })
 
 </script>
-
 </body>
 </html>
